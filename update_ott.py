@@ -21,25 +21,33 @@ NOTION_HEADERS = {
 
 def get_existing_tmdb_ids():
     existing = set()
-    url = f"https://api.themoviedb.org/3/discover/movie"
-    # 노션 DB 기존 항목 조회
-    query_url = f"https://api.notion.com/v1/databases/{NOTION_DB_ID}/query"
+    search_url = "https://api.notion.com/v1/search"
     start_cursor = None
+
     while True:
-        payload = {"page_size": 100}
+        payload = {
+            "filter": {"value": "page", "property": "object"},
+            "page_size": 100,
+        }
         if start_cursor:
             payload["start_cursor"] = start_cursor
-        res = requests.post(query_url, headers=NOTION_HEADERS, json=payload, timeout=20)
+        res = requests.post(search_url, headers=NOTION_HEADERS, json=payload, timeout=20)
         res.raise_for_status()
         data = res.json()
+
         for page in data.get("results", []):
-            props = page.get("properties", {})
-            tmdb_prop = props.get("TMDB_ID", {}).get("rich_text", [])
-            if tmdb_prop:
-                existing.add(tmdb_prop[0].get("plain_text", "").strip())
+            parent = page.get("parent", {})
+            parent_id = (parent.get("database_id") or parent.get("data_source_id") or "").replace("-", "")
+            if parent_id == NOTION_DB_ID.replace("-", ""):
+                props = page.get("properties", {})
+                tmdb_prop = props.get("TMDB_ID", {}).get("rich_text", [])
+                if tmdb_prop:
+                    existing.add(tmdb_prop[0].get("plain_text", "").strip())
+
         if not data.get("has_more"):
             break
         start_cursor = data.get("next_cursor")
+
     return existing
 
 
@@ -66,6 +74,7 @@ def add_to_notion(title, release_date, platform, tmdb_id):
     }
     if release_date:
         properties["공개일"] = {"date": {"start": release_date}}
+
     payload = {"parent": {"database_id": NOTION_DB_ID}, "properties": properties}
     res = requests.post(url, headers=NOTION_HEADERS, json=payload, timeout=20)
     res.raise_for_status()
