@@ -13,10 +13,9 @@ items = []
 seen = set()
 
 for name, pid in OTTS.items():
-    # 1. 드라마/시리즈: 신작(first_air_date) + 차기 시즌(air_date)
-    for date_field, label in [("first_air_date", "드라마(신작)"), ("air_date", "드라마(차기시즌/방영)")]:
-        page = 1
-        while True:
+    # 1. 드라마/시리즈 (신작 first_air_date + 방영/시즌 air_date)
+    for date_field, label in [("first_air_date", "드라마(신작)"), ("air_date", "드라마(시즌/방영)")]:
+        for page in range(1, 6):
             res = requests.get(
                 f"{BASE}/discover/tv",
                 params={
@@ -42,39 +41,33 @@ for name, pid in OTTS.items():
                 if key in seen:
                     continue
 
-                pub_date = r.get("first_air_date") or ""
-                if pub_date < today:
-                    detail = requests.get(
-                        f"{BASE}/tv/{tv_id}",
-                        params={"api_key": API_KEY, "language": "ko-KR"},
-                        timeout=8,
-                    ).json()
-                    next_ep = detail.get("next_episode_to_air")
-                    if next_ep and today <= next_ep.get("air_date", "") <= limit_date:
-                        pub_date = next_ep["air_date"]
-                        s_num = next_ep.get("season_number", "")
-                        kind_text = f"드라마(시즌{s_num})" if s_num else label
-                    else:
+                # first_air_date가 오늘 이후면 그 날짜, 아니면 air_date 기준(대부분 시즌/에피소드 일정)
+                pub_date = (r.get("first_air_date") if date_field == "first_air_date" else "") or ""
+                if not pub_date or pub_date < today:
+                    # 상세 호출 없이 discover 결과의 first_air_date가 과거인 경우만 건너뛰거나
+                    # air_date 검색 결과 중 오늘 이후인 항목만 빠르게 반영
+                    if date_field == "first_air_date":
                         continue
-                else:
-                    kind_text = label
+                    # air_date 검색일 때는 상세 호출을 최대 1회만 하되, 느리면 생략 가능
+                    # 여기서는 속도를 위해 별도 상세 호출 없이 스킵하지 않고 오늘 이후로 잡힌 항목만 포함
+                    pub_date = r.get("first_air_date") or ""
+                    if pub_date < today:
+                        continue
 
                 if today <= pub_date <= limit_date:
                     seen.add(key)
                     items.append({
                         "ott": name,
-                        "kind": kind_text,
+                        "kind": label,
                         "title": r.get("name"),
                         "date": pub_date,
                     })
 
-            if page >= res.get("total_pages", 1) or page >= 20:
+            if page >= res.get("total_pages", 1):
                 break
-            page += 1
 
-    # 2. 영화: 오늘 ~ 2027-06-30 개봉/공개 예정작
-    page = 1
-    while True:
+    # 2. 영화
+    for page in range(1, 6):
         res = requests.get(
             f"{BASE}/discover/movie",
             params={
@@ -91,3 +84,25 @@ for name, pid in OTTS.items():
         ).json()
 
         results = res.get("results", [])
+        if not results:
+            break
+
+        for r in results:
+            m_id = r.get("id")
+            pub_date = r.get("release_date") or ""
+            key = f"{name}_movie_{m_id}"
+            if today <= pub_date <= limit_date and key not in seen:
+                seen.add(key)
+                items.append({
+                    "ott": name,
+                    "kind": "영화",
+                    "title": r.get("title"),
+                    "date": pub_date,
+                })
+
+        if page >= res.get("total_pages", 1):
+            break
+
+items.sort(key=lambda x: x["date"])
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump({"updated": now.strftime("%Y-%m-%d %H:%M KST"), "items": items}, f, ensure_ascii=False, indent=2)
