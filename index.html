@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4대 OTT 일정</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>4대 OTT 드라마·영화 일정</h2>
+  <p id="meta">불러오는 중...</p>
+  <table>
+    <thead><tr><th>공개일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  <script>
+    fetch("./data.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("meta").textContent = "업데이트: " + d.updated;
+        document.getElementById("list").innerHTML = d.items.map(i =>
+          `<tr><td>${i.date}</td><td>${i.ott}</td><td>${i.kind}</td><td>${i.title}</td></tr>`
+        ).join("");
+      });
+  </script>
+</body>
+</html>
