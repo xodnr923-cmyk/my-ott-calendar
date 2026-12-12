@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4대 OTT 일정</title>
+  <title>4대 OTT 공개 예정 일정</title>
   <style>
     body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 12px; }
     table { width: 100%; border-collapse: collapse; }
@@ -11,20 +11,25 @@
   </style>
 </head>
 <body>
-  <h2>4대 OTT 드라마·영화 일정</h2>
+  <h2>4대 OTT 공개 예정 일정</h2>
   <p id="meta">불러오는 중...</p>
   <table>
-    <thead><tr><th>공개일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
+    <thead><tr><th>공개 예정일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
     <tbody id="list"></tbody>
   </table>
   <script>
+    const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }); // YYYY-MM-DD
+
     fetch("./data.json?t=" + Date.now())
       .then(r => r.json())
       .then(d => {
         document.getElementById("meta").textContent = "업데이트: " + d.updated;
-        document.getElementById("list").innerHTML = d.items.map(i =>
-          `<tr><td>${i.date}</td><td>${i.ott}</td><td>${i.kind}</td><td>${i.title}</td></tr>`
-        ).join("");
+        const upcoming = (d.items || []).filter(i => i.date && i.date >= todayStr);
+        document.getElementById("list").innerHTML = upcoming.length
+          ? upcoming.map(i =>
+              `<tr><td>${i.date}</td><td>${i.ott}</td><td>${i.kind}</td><td>${i.title}</td></tr>`
+            ).join("")
+          : `<tr><td colspan="4">예정된 공개 일정이 없습니다.</td></tr>`;
       });
   </script>
 </body>
