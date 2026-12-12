@@ -7,12 +7,13 @@ OTTS = {"넷플릭스": 8, "티빙": 1883, "웨이브": 356, "쿠팡플레이": 
 
 now = datetime.now(timezone(timedelta(hours=9)))
 today = now.strftime("%Y-%m-%d")
+limit_date = "2027-06-30"
 
 items = []
 seen = set()
 
 for name, pid in OTTS.items():
-    # 1. 드라마/시리즈: 신작(first_air_date) + 차기 시즌(air_date) 둘 다 조회
+    # 1. 드라마/시리즈: 신작(first_air_date) + 차기 시즌(air_date)
     for date_field, label in [("first_air_date", "드라마(신작)"), ("air_date", "드라마(차기시즌/방영)")]:
         page = 1
         while True:
@@ -24,6 +25,7 @@ for name, pid in OTTS.items():
                     "watch_region": "KR",
                     "with_watch_providers": pid,
                     f"{date_field}.gte": today,
+                    f"{date_field}.lte": limit_date,
                     "sort_by": f"{date_field}.asc",
                     "page": page,
                 },
@@ -40,7 +42,6 @@ for name, pid in OTTS.items():
                 if key in seen:
                     continue
 
-                # 차기 시즌인 경우 상세 정보에서 정확한 다음 공개 예정일 추출
                 pub_date = r.get("first_air_date") or ""
                 if pub_date < today:
                     detail = requests.get(
@@ -49,7 +50,7 @@ for name, pid in OTTS.items():
                         timeout=8,
                     ).json()
                     next_ep = detail.get("next_episode_to_air")
-                    if next_ep and next_ep.get("air_date", "") >= today:
+                    if next_ep and today <= next_ep.get("air_date", "") <= limit_date:
                         pub_date = next_ep["air_date"]
                         s_num = next_ep.get("season_number", "")
                         kind_text = f"드라마(시즌{s_num})" if s_num else label
@@ -58,7 +59,7 @@ for name, pid in OTTS.items():
                 else:
                     kind_text = label
 
-                if pub_date >= today:
+                if today <= pub_date <= limit_date:
                     seen.add(key)
                     items.append({
                         "ott": name,
@@ -71,7 +72,7 @@ for name, pid in OTTS.items():
                 break
             page += 1
 
-    # 2. 영화: 오늘 이후 개봉/공개 예정작 전체 페이지 조회
+    # 2. 영화: 오늘 ~ 2027-06-30 개봉/공개 예정작
     page = 1
     while True:
         res = requests.get(
@@ -82,6 +83,7 @@ for name, pid in OTTS.items():
                 "watch_region": "KR",
                 "with_watch_providers": pid,
                 "release_date.gte": today,
+                "release_date.lte": limit_date,
                 "sort_by": "release_date.asc",
                 "page": page,
             },
@@ -89,26 +91,3 @@ for name, pid in OTTS.items():
         ).json()
 
         results = res.get("results", [])
-        if not results:
-            break
-
-        for r in results:
-            m_id = r.get("id")
-            pub_date = r.get("release_date") or ""
-            key = f"{name}_movie_{m_id}"
-            if pub_date >= today and key not in seen:
-                seen.add(key)
-                items.append({
-                    "ott": name,
-                    "kind": "영화",
-                    "title": r.get("title"),
-                    "date": pub_date,
-                })
-
-        if page >= res.get("total_pages", 1) or page >= 20:
-            break
-        page += 1
-
-items.sort(key=lambda x: x["date"])
-with open("data.json", "w", encoding="utf-8") as f:
-    json.dump({"updated": now.strftime("%Y-%m-%d %H:%M KST"), "items": items}, f, ensure_ascii=False, indent=2)
