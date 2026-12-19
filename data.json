@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-19 12:32 KST",
+  "updated": "2026-12-19 12:39 KST",
   "items": [
     {
       "date": "2026-12-22",
       "country": "미국",
-      "ott": "쿠팡플레이",
+      "ott": "웨이브",
       "kind": "영화",
       "title": "Cyndi Lauper in Paris"
     },
@@ -37,11 +37,46 @@
       "title": "무한상사 - 하와수 네버다이"
     },
     {
+      "date": "2027-01-04",
+      "country": "한국",
+      "ott": "웨이브",
+      "kind": "드라마",
+      "title": "시고르 아모르"
+    },
+    {
+      "date": "2027-01-04",
+      "country": "한국",
+      "ott": "웨이브",
+      "kind": "드라마",
+      "title": "은퇴요원+관리팀"
+    },
+    {
+      "date": "2027-01-06",
+      "country": "한국",
+      "ott": "웨이브",
+      "kind": "드라마",
+      "title": "현혹"
+    },
+    {
       "date": "2027-01-13",
       "country": "한국",
-      "ott": "넷플릭스",
+      "ott": "웨이브",
       "kind": "드라마",
       "title": "신비아파트"
+    },
+    {
+      "date": "2027-01-28",
+      "country": "미국",
+      "ott": "웨이브",
+      "kind": "영화",
+      "title": "Euphoria"
+    },
+    {
+      "date": "2027-02-01",
+      "country": "일본",
+      "ott": "웨이브",
+      "kind": "영화",
+      "title": "C.C.C.C.: Live at Club Lower Links October 13th, 1992"
     }
   ]
 }
