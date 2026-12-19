@@ -3,33 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4대 OTT 공개 예정 일정</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>4대 OTT 공개 예정 일정 (~2027 상반기)</title>
   <style>
-    body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 12px; }
+    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; padding: 0 12px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px 10px; text-align: left; white-space: nowrap; }
   </style>
 </head>
 <body>
-  <h2>4대 OTT 공개 예정 일정</h2>
+  <h2>4대 OTT 공개 예정 일정 (~2027년 상반기)</h2>
   <p id="meta">불러오는 중...</p>
-  <table>
-    <thead><tr><th>공개 예정일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
-    <tbody id="list"></tbody>
-  </table>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>공개 예정일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </div>
   <script>
-    const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }); // YYYY-MM-DD
+    const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+    const limitStr = "2027-06-30";
 
     fetch("./data.json?t=" + Date.now())
       .then(r => r.json())
       .then(d => {
-        document.getElementById("meta").textContent = "업데이트: " + d.updated;
-        const upcoming = (d.items || []).filter(i => i.date && i.date >= todayStr);
+        const all = d.items || [];
+        const upcoming = all.filter(i => i.date && i.date >= todayStr && i.date <= limitStr);
+        document.getElementById("meta").textContent =
+          `업데이트: ${d.updated || "-"} | 수집 ${all.length}건 / ~2027 상반기 ${upcoming.length}건`;
         document.getElementById("list").innerHTML = upcoming.length
           ? upcoming.map(i =>
               `<tr><td>${i.date}</td><td>${i.ott}</td><td>${i.kind}</td><td>${i.title}</td></tr>`
             ).join("")
-          : `<tr><td colspan="4">예정된 공개 일정이 없습니다.</td></tr>`;
+          : `<tr><td colspan="4">2027년 상반기까지 예정된 공개 일정이 없습니다.</td></tr>`;
       });
   </script>
 </body>
