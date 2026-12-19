@@ -3,40 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>4대 OTT 공개 예정 일정 (~2027 상반기)</title>
+  <title>4대 OTT 공개 예정 일정</title>
   <style>
-    body { font-family: sans-serif; max-width: 960px; margin: 24px auto; padding: 0 12px; }
-    .table-wrap { width: 100%; overflow-x: auto; }
+    body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 12px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #ddd; padding: 8px 10px; text-align: left; white-space: nowrap; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
   </style>
 </head>
 <body>
-  <h2>4대 OTT 공개 예정 일정 (~2027년 상반기)</h2>
+  <h2>4대 OTT 공개 예정 일정</h2>
   <p id="meta">불러오는 중...</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>공개 예정일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
-      <tbody id="list"></tbody>
-    </table>
-  </div>
+  <table>
+    <thead><tr><th>공개 예정일</th><th>OTT</th><th>구분</th><th>제목</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
   <script>
-    const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
-    const limitStr = "2027-06-30";
+    const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }); // YYYY-MM-DD
 
     fetch("./data.json?t=" + Date.now())
       .then(r => r.json())
       .then(d => {
         document.getElementById("meta").textContent = "업데이트: " + d.updated;
-        const upcoming = (d.items || []).filter(i => i.date && i.date >= todayStr && i.date <= limitStr);
+        const upcoming = (d.items || []).filter(i => i.date && i.date >= todayStr);
         document.getElementById("list").innerHTML = upcoming.length
           ? upcoming.map(i =>
               `<tr><td>${i.date}</td><td>${i.ott}</td><td>${i.kind}</td><td>${i.title}</td></tr>`
             ).join("")
-          : `<tr><td colspan="4">2027년 상반기까지 예정된 공개 일정이 없습니다.</td></tr>`;
+          : `<tr><td colspan="4">예정된 공개 일정이 없습니다.</td></tr>`;
       });
   </script>
 </body>
