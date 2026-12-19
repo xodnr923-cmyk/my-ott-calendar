@@ -1,69 +1,6 @@
 {
-  "updated": "2026-12-19 12:08 KST",
+  "updated": "2026-12-19 12:32 KST",
   "items": [
-    {
-      "date": "2026-12-19",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "Peaks"
-    },
-    {
-      "date": "2026-12-19",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "Peaks"
-    },
-    {
-      "date": "2026-12-20",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "告解"
-    },
-    {
-      "date": "2026-12-20",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "小芝風花と巡る「あきない世傳　金と銀」〜魅力の源流を訪ねて〜[字]"
-    },
-    {
-      "date": "2026-12-20",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "告解"
-    },
-    {
-      "date": "2026-12-20",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "小芝風花と巡る「あきない世傳　金と銀」〜魅力の源流を訪ねて〜[字]"
-    },
-    {
-      "date": "2026-12-21",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "超速報！第51回報知映画賞表彰式"
-    },
-    {
-      "date": "2026-12-21",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "超速報！第51回報知映画賞表彰式"
-    },
-    {
-      "date": "2026-12-22",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "The Rockstar Who Wants Me"
-    },
     {
       "date": "2026-12-22",
       "country": "미국",
@@ -72,111 +9,6 @@
       "title": "Cyndi Lauper in Paris"
     },
     {
-      "date": "2026-12-22",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "The Rockstar Who Wants Me"
-    },
-    {
-      "date": "2026-12-22",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "女優失格"
-    },
-    {
-      "date": "2026-12-22",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "女優失格"
-    },
-    {
-      "date": "2026-12-23",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "The Knock"
-    },
-    {
-      "date": "2026-12-23",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "The Knock"
-    },
-    {
-      "date": "2026-12-23",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～"
-    },
-    {
-      "date": "2026-12-23",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～"
-    },
-    {
-      "date": "2026-12-24",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "セレブ男子の溺愛、AIでも予測不能です"
-    },
-    {
-      "date": "2026-12-24",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "セレブ男子の溺愛、AIでも予測不能です"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "Clara and the Below"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "해리 포터"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "Clara and the Below"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "해리 포터"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "아쿠아맨"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "아쿠아맨"
-    },
-    {
       "date": "2026-12-25",
       "country": "한국",
       "ott": "웨이브",
@@ -191,114 +23,23 @@
       "title": "당신이 내게 읽어준 거짓말"
     },
     {
-      "date": "2026-12-25",
-      "country": "한국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "너의 그라운드"
-    },
-    {
-      "date": "2026-12-25",
-      "country": "한국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "당신이 내게 읽어준 거짓말"
-    },
-    {
-      "date": "2026-12-26",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "Bad Girls Club: Unfinished Business"
-    },
-    {
-      "date": "2026-12-26",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "Bad Girls Club: Unfinished Business"
-    },
-    {
-      "date": "2026-12-26",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "ヒマチの嬢王"
-    },
-    {
-      "date": "2026-12-26",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "ヒマチの嬢王"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "Animal Oddballs"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "Fixer Upper: Chip Bought a Mansion"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "Animal Oddballs"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "미국",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "Fixer Upper: Chip Bought a Mansion"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "일본",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "スピリットサークル"
-    },
-    {
-      "date": "2026-12-27",
-      "country": "일본",
-      "ott": "쿠팡플레이",
-      "kind": "드라마",
-      "title": "スピリットサークル"
-    },
-    {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "country": "한국",
       "ott": "웨이브",
       "kind": "드라마",
-      "title": "High Korea: 약한 사람들"
+      "title": "박한후의 매니저"
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-31",
       "country": "한국",
-      "ott": "쿠팡플레이",
+      "ott": "웨이브",
       "kind": "드라마",
-      "title": "High Korea: 약한 사람들"
+      "title": "무한상사 - 하와수 네버다이"
     },
     {
       "date": "2027-01-13",
       "country": "한국",
       "ott": "넷플릭스",
-      "kind": "드라마",
-      "title": "신비아파트"
-    },
-    {
-      "date": "2027-01-13",
-      "country": "한국",
-      "ott": "티빙",
       "kind": "드라마",
       "title": "신비아파트"
     }
