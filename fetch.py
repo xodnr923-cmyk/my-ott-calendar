@@ -1,53 +1,60 @@
-import json, os
+import json, os, re
 from datetime import datetime, timedelta, timezone
 import requests
 
 API_KEY = os.environ["TMDB_API_KEY"]
 BASE = "https://api.themoviedb.org/3"
-OTTS = {"넷플릭스": 8, "티빙": 1883, "웨이브": 356, "쿠팡플레이": 1904}
-TARGET_COUNTRIES = {"KR", "US", "JP"}
-TARGET_LANGS = {"ko", "en", "ja"}
+
+# 겹칠 때 '웨이브'가 최우선으로 남도록 순서 배치
+OTTS = [
+    ("웨이브", 356),
+    ("넷플릭스", 8),
+    ("티빙", 1883),
+    ("쿠팡플레이", 1904),
+]
+
 COUNTRY_LABEL = {"KR": "한국", "US": "미국", "JP": "일본"}
 LANG_LABEL = {"ko": "한국", "en": "미국", "ja": "일본"}
+EXCLUDED_TV_GENRES = "10763,10764,10767,10762,99"  # 뉴스, 리얼리티, 토크, 비누극, 다큐
+NON_WORK_RE = re.compile(r"(시상식|表彰式|授賞式|超速報|특보|메이킹|비하인드|예고|리뷰|하이라이트)", re.I)
 
 now = datetime.now(timezone(timedelta(hours=9)))
 today = now.strftime("%Y-%m-%d")
 limit_date = "2027-06-30"
 
-items, seen = [], set()
+items = []
+seen_works = set()  # (kind, country, normalized_title, date) -> 겹치면 먼저 들어온 OTT(웨이브 우선) 유지
 
-def detect_country(r):
-    origins = r.get("origin_country") or []
-    for c in origins:
-        if c in TARGET_COUNTRIES:
-            return COUNTRY_LABEL[c]
-    lang = r.get("original_language") or ""
-    if lang in TARGET_LANGS:
+def norm_title(title: str) -> str:
+    return re.sub(r"\s+", "", (title or "").strip().lower())
+
+def detect_country(r, endpoint):
+    if endpoint == "tv":
+        for c in (r.get("origin_country") or []):
+            if c in COUNTRY_LABEL:
+                return COUNTRY_LABEL[c]
+    lang = (r.get("original_language") or "").lower()
+    if lang in LANG_LABEL:
         return LANG_LABEL[lang]
     return None
 
-def add_item(ott, country, kind, title, date_val):
-    title = (title or "").strip()
-    if not title or not country:
-        return
-    key = f"{ott}_{kind}_{title}_{date_val}"
-    if key in seen:
-        return
-    seen.add(key)
-    items.append({
-        "date": date_val,
-        "country": country,
-        "ott": ott,
-        "kind": kind,
-        "title": title,
-    })
+def is_allowed(country, kind, title):
+    if not country or not title:
+        return False
+    if NON_WORK_RE.search(title):
+        return False
+    if country == "한국":
+        return kind in ("드라마", "영화")
+    if country in ("미국", "일본"):
+        return kind == "영화"
+    return False
 
-# 1. OTT별 discover (한국·미국·일본 제작 작품만)
-for name, pid in OTTS.items():
-    for kind, endpoint, title_key, date_key in [
+for ott_name, pid in OTTS:
+    targets = [
         ("드라마", "tv", "name", "first_air_date"),
         ("영화", "movie", "title", "release_date"),
-    ]:
+    ]
+    for kind, endpoint, title_key, date_key in targets:
         for use_region in (True, False):
             params = {
                 "api_key": API_KEY,
@@ -59,17 +66,40 @@ for name, pid in OTTS.items():
                 "sort_by": f"{date_key}.asc",
                 "page": 1,
             }
+            if endpoint == "tv":
+                params["without_genres"] = EXCLUDED_TV_GENRES
             if use_region:
                 params["watch_region"] = "KR"
 
             res = requests.get(f"{BASE}/discover/{endpoint}", params=params, timeout=10).json()
             results = res.get("results") or []
-            if results:
-                for r in results:
-                    d = r.get(date_key) or ""
-                    if today <= d <= limit_date:
-                        add_item(name, detect_country(r), kind, r.get(title_key), d)
-                break
+            if not results:
+                continue
+
+            for r in results:
+                date_val = r.get(date_key) or ""
+                if not (today <= date_val <= limit_date):
+                    continue
+
+                title = (r.get(title_key) or "").strip()
+                country = detect_country(r, endpoint)
+                if not is_allowed(country, kind, title):
+                    continue
+
+                work_key = (kind, country, norm_title(title), date_val)
+                if work_key in seen_works:
+                    # 이미 웨이브 등 상위 우선순위 OTT로 등록된 작품이면 스킵
+                    continue
+                seen_works.add(work_key)
+
+                items.append({
+                    "date": date_val,
+                    "country": country,
+                    "ott": ott_name,
+                    "kind": kind,
+                    "title": title,
+                })
+            break
 
 items.sort(key=lambda x: (x["date"], x["country"], x["ott"], x["title"]))
 
