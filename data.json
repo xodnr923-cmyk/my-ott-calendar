@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 12:39 KST",
+  "updated": "2026-12-20 09:11 KST",
   "items": [
     {
       "date": "2026-12-22",
@@ -65,18 +65,18 @@
       "title": "신비아파트"
     },
     {
-      "date": "2027-01-28",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "영화",
-      "title": "Euphoria"
-    },
-    {
       "date": "2027-02-01",
       "country": "일본",
       "ott": "웨이브",
       "kind": "영화",
       "title": "C.C.C.C.: Live at Club Lower Links October 13th, 1992"
+    },
+    {
+      "date": "2027-02-26",
+      "country": "미국",
+      "ott": "웨이브",
+      "kind": "영화",
+      "title": "Winter Ball"
     }
   ]
 }
