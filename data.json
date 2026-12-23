@@ -1,20 +1,6 @@
 {
-  "updated": "2026-12-22 09:24 KST",
+  "updated": "2026-12-23 09:21 KST",
   "items": [
-    {
-      "date": "2026-12-22",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "영화",
-      "title": "Cyndi Lauper in Paris"
-    },
-    {
-      "date": "2026-12-22",
-      "country": "한국",
-      "ott": "웨이브",
-      "kind": "드라마",
-      "title": "내 딸의 최애가 나한테 빠졌다"
-    },
     {
       "date": "2026-12-25",
       "country": "한국",
@@ -65,6 +51,13 @@
       "title": "현혹"
     },
     {
+      "date": "2027-01-07",
+      "country": "한국",
+      "ott": "웨이브",
+      "kind": "드라마",
+      "title": "터치 미 낫"
+    },
+    {
       "date": "2027-01-13",
       "country": "한국",
       "ott": "넷플릭스",
@@ -72,25 +65,11 @@
       "title": "신비아파트"
     },
     {
-      "date": "2027-01-15",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "영화",
-      "title": "Euphoria"
-    },
-    {
       "date": "2027-02-01",
       "country": "일본",
       "ott": "웨이브",
       "kind": "영화",
       "title": "C.C.C.C.: Live at Club Lower Links October 13th, 1992"
-    },
-    {
-      "date": "2027-02-26",
-      "country": "미국",
-      "ott": "웨이브",
-      "kind": "영화",
-      "title": "Winter Ball"
     }
   ]
 }
